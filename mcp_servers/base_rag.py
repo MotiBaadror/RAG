@@ -16,9 +16,10 @@ from dir_configs import ROOT_DIR
 # 1. Configuration
 Settings.llm = get_chat_model()
 Settings.embed_model = HuggingFaceEmbedding(model_name="sentence-transformers/all-MiniLM-L6-v2")
+dataset_name = 'qa_data'
 
-PERSIST_DIR = os.path.join(ROOT_DIR, "storage")
-DATA_DIR = os.path.join(ROOT_DIR, "data/excels")
+PERSIST_DIR = os.path.join(ROOT_DIR, f"storage/{dataset_name}")
+DATA_DIR = os.path.join(ROOT_DIR, f"data/{dataset_name}")
 
 _state = {"query_engine": None}
 
