@@ -18,7 +18,9 @@ async def ask_rag(question: str = Query(...)):
 
             # Call the specific tool hosted on the mcp_server
             result = await session.call_tool("query_rag", arguments={"query": question})
-            return {"answer": result.content[0].text}
+            print(result)
+            # return {"answer": result.content[0].text}
+            return {"answer": result}
 
 
 if __name__ == "__main__":

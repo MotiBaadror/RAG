@@ -4,7 +4,7 @@
 import pandas as pd
 
 # Load JSONL into a DataFrame
-def read_data(file_path:str, outfile:str=None):
+def read_data(file_path:str, outfile:str=None, sample_size: int | None = None):
     df = pd.read_json(file_path, lines=True)
 
     # Visualize just the first few rows to check structure
@@ -19,4 +19,8 @@ def read_data(file_path:str, outfile:str=None):
     print(df_final.head())
     if outfile:
         print(f'saving final result to {outfile}')
-        df_final.to_csv(outfile, index=False)
+        if sample_size:
+            print("I'm saving small sample")
+            df_final.iloc[:sample_size,:].to_csv(outfile, index=False)
+        else:
+            df_final.to_csv(outfile, index=False)
